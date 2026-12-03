@@ -577,6 +577,18 @@
       "new_total": 0,
       "pool_size": 0,
       "time": "2026-12-03T06:45:25+00:00"
+    },
+    {
+      "collected": 0,
+      "command": "send",
+      "dropped_assigned": 0,
+      "dropped_claimed": 0,
+      "dropped_closed": 0,
+      "dropped_linked_pr": 0,
+      "model": "gemma3:4b",
+      "seconds_per_issue": 0,
+      "sent": 0,
+      "time": "2026-12-03T16:02:23+00:00"
     }
   ]
 }
