@@ -15,7 +15,51 @@
     "https://github.com/run-llama/llama_index/issues/24363": "claimed",
     "https://github.com/scikit-learn/scikit-learn/issues/35497": "linked_pr"
   },
-  "pool": {},
+  "pool": {
+    "https://github.com/run-llama/llama_index/issues/24686": {
+      "body": "### Feature Description\n\nPlease add a LlamaHub Agent Tools discovery entry for `llama-index-tools-aperiodic`, an independently maintained ToolSpec for market data on crypto and real-world-asset perpetual futures, from Aperiodic (https://aperiodic.io).\n\n- PyPI: https://pypi.org/project/llama-index-tools-aperiodic/\n- GitHub: https://github.com/aperiodic-io/llama-index-tools-aperiodic\n- Release: https://github.com/aperiodic-io/llama-index-tools-aperiodic/releases/tag/v0.1.0\n- Import: `from llama_index.tools.aperiodic import AperiodicToolSpec`\n\nIt gives an agent four tools: symbol search, OHLCV bars, derivatives data (funding, open interest, basis) and order-flow and liquidity metrics, for perpetual futures on Binance, OKX and Hyperliquid. Each returns a compact JSON summary instead of the full series. Without an API key it uses Aperiodic's public preview sample, so it works on install.\n\n### Reason\n\nCONTRIBUTING.md asks for new integrations to live in their own repositories and be published to PyPI, which is what this package does. It is not listed on LlamaHub or in the docs yet, so LlamaIndex users looking for market data tools won't find it.\n\n### Value of Feature\n\nLlamaIndex users building finance or trading agents get a maintained tool for perpetual futures market data, with tests and CI on Python 3.11 and 3.13: `pip install llama-index-tools-aperiodic`.\n\nI'm on the Aperiodic team and we maintain the package.",
+      "comments": 1,
+      "created_at": "2026-12-03T11:22:51Z",
+      "first_seen": "2026-12-07T07:21:38+00:00",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "triage"
+      ],
+      "repo": "run-llama/llama_index",
+      "score": 3.35,
+      "title": "[Feature Request]: List llama-index-tools-aperiodic in LlamaHub Agent Tools",
+      "url": "https://github.com/run-llama/llama_index/issues/24686"
+    },
+    "https://github.com/run-llama/llama_index/issues/24694": {
+      "body": "### Feature Description\nAdd an official first-party **Kling AI (Global)** tool package (`llama-index-tools-kling`) for LlamaHub alongside an example demonstrating `BasicMCPClient` / `McpToolSpec` connecting to Kling AI's production Streamable HTTP OAuth 2.1 MCP server (`https://kling.ai/mcp/plugin`).\n\n- **Core Tools:** `text_to_video`, `image_to_video`, `omni_ref_video` (multi-reference & start/end frame consistency), `motion_control`, `text_to_image`, `image_to_image`, reusable `Elements` (`element_create` / `element_list`), and async `query_tasks`.\n- **Official REST API:** https://kling.ai/dev\n- **Official Remote MCP Guide & Endpoint:** https://kling.ai/app/mcp/guide (`https://kling.ai/mcp/plugin`)\n- **OAuth 2.1 Discovery (RFC 9728 + DCR + S256 PKCE):** https://kling.ai/.well-known/oauth-protected-resource/mcp/plugin · https://kling.ai/auth/.well-known/oauth-authorization-server\n- **Reference Schemas (MIT):** https://github.com/klingai-tech/claude-plugin\n\n### Reason\nMultimodal LlamaIndex agents and `Workflows` currently have no first-party `llama-index-tools-*` integration for Kling AI video, image, and character-consistent `Element` generation.\n\n### Value of Feature\nGives Python & TypeScript LlamaIndex developers direct first-party access to Kling AI media synthesis and standards-compliant OAuth 2.1 MCP tools. *(Submitted by Weibiao Chen, `chenweibiao@kling.ai`, Kling AI Engineering — happy to submit the `llama-index-tools-kling` PR and provide test credits!)*",
+      "comments": 0,
+      "created_at": "2026-12-04T03:50:10Z",
+      "first_seen": "2026-12-07T07:21:38+00:00",
+      "labels": [
+        "good first issue"
+      ],
+      "repo": "run-llama/llama_index",
+      "score": 3.85,
+      "title": "[Feature Request]: Official Kling AI (Global) tool integration (`llama-index-tools-kling`) & MCP example",
+      "url": "https://github.com/run-llama/llama_index/issues/24694"
+    },
+    "https://github.com/run-llama/llama_index/issues/24723": {
+      "body": "### Feature Description\n\n`BaseRetrievalEvaluator` scores one query at a time (`evaluate` / `aevaluate` in `llama-index-core/llama_index/core/evaluation/retrieval/base.py`). `aevaluate_dataset` and the dataset class it accepted were removed in #21294 (commit 7049c97d5, April 2026). I could not find an open or closed issue or PR that restores or replaces it.\n\nI'd like to propose a small replacement inside `llama-index-core`:\n\n1. Accept an iterable of plain records: query, expected IDs, optional expected texts. This does not bring back `llama_dataset` or `EmbeddingQAFinetuneDataset`.\n2. Evaluate them concurrently with a worker limit and optional progress display, reusing the existing per-query `aevaluate`. `BatchEvalRunner` in `evaluation/batch_runner.py` is a model for the pattern.\n3. Never abort the run because one query fails or retrieves nothing. Record the outcome per query instead.\n4. Return a report with every per-query `RetrievalEvalResult`, per-metric aggregates (mean, median, number of queries scored), and a deterministic label per query computed from IDs only: nothing retrieved, no expected ID retrieved, some retrieved, all retrieved.\n5. Make the report work with the existing `get_retrieval_results_df`, and convertible to a DataFrame when pandas is installed (optional, as in `evaluation/notebook_utils.py`).\n\n**Scope:** batch runner, report, failure labels, empty-retrieval handling, offline unit tests, and a rewrite of `usage_pattern_retrieval.md` so every snippet runs on main.\n\n**Non-goals:** reviving `llama_dataset` or the finetuning flows, synthetic question generation, new metrics, per-segment metrics (see #21706 and #23403), LLM-judged relevance, any new integration package.\n\n**Acceptance criteria:** N records give N results in input order; the worker limit is respected; a raising or empty retrieval does not stop the run; aggregates match a hand calculation; the documented example runs on main; existing tests are unchanged and `uv run make lint` passes.\n\n**Tests:** offline only, with stub retrievers, in `llama-index-core/tests/evaluation/`. They cover ordering, the concurrency bound, empty retrieval, a raising retriever, aggregates, failure labels, and the optional-pandas path.\n\n**Questions for maintainers:**\n\n1. Was removing `aevaluate_dataset` meant to leave only per-query evaluation, or is a replacement welcome?\n2. For an empty retrieval, should metrics score 0.0 or should the run flag the query as unscored? Today the metrics raise.\n3. Should synthetic dataset generation (`generate_question_context_pairs`) come back separately, or should the docs drop that section?\n4. Should this extend `BaseRetrievalEvaluator` or be a separate runner class, given #23403 refactors `RetrieverEvaluator`?\n\n### Reason\n\n- The docs page `docs/src/content/docs/framework/module_guides/evaluating/usage_pattern_retrieval.md` and 13 notebooks under `docs/examples/` still use `generate_question_context_pairs`, `EmbeddingQAFinetuneDataset` and `aevaluate_dataset`.\n- On main (llama-index-core 0.14.27), importing `generate_question_context_pairs` or `EmbeddingQAFinetuneDataset` from `llama_index.core.evaluation` raises `ImportError`, and `RetrieverEvaluator` has no `aevaluate_dataset`.\n- `get_retrieval_results_df` expects a `List[List[RetrievalEvalResult]]`, but nothing in core produces that list in bulk any more.\n- A retriever that returns no nodes makes the metrics raise `ValueError: Retrieved ids and expected ids must be provided`, so a user-written loop stops at the first empty retrieval (for example when a metadata filter matches nothing).\n- Open PRs #23403, #24424 and #23534 touch per-query or per-metric behaviour, but none adds the batch layer.\n\nReproduction on a clean install from main:\n\n1. `from llama_index.core.evaluation import generate_question_context_pairs` raises `ImportError`.\n2. `hasattr(RetrieverEvaluator, \"aevaluate_dataset\")` is `False`.\n3. A `RetrieverEvaluator` with `hit_rate` and `mrr` around a retriever whose `_retrieve",
+      "comments": 2,
+      "created_at": "2026-12-05T06:20:25Z",
+      "first_seen": "2026-12-07T07:21:38+00:00",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "triage"
+      ],
+      "repo": "run-llama/llama_index",
+      "score": 2.9,
+      "title": "[Feature Request]: Dataset-level retrieval evaluation (batch runner, aggregate report, failure labels) after removal of aevaluate_dataset",
+      "url": "https://github.com/run-llama/llama_index/issues/24723"
+    }
+  },
   "sent": [],
   "stats": [
     {
@@ -721,6 +765,22 @@
       "seconds_per_issue": 0,
       "sent": 0,
       "time": "2026-12-06T21:28:33+00:00"
+    },
+    {
+      "command": "collect",
+      "new_per_repo": {
+        "gradio-app/gradio": 0,
+        "huggingface/datasets": 0,
+        "huggingface/peft": 0,
+        "huggingface/transformers": 0,
+        "keras-team/keras": 0,
+        "langchain-ai/langchain": 0,
+        "run-llama/llama_index": 3,
+        "scikit-learn/scikit-learn": 0
+      },
+      "new_total": 3,
+      "pool_size": 3,
+      "time": "2026-12-07T07:21:38+00:00"
     }
   ]
 }
