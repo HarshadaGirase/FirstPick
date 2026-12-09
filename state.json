@@ -27,7 +27,7 @@
         "triage"
       ],
       "repo": "run-llama/llama_index",
-      "score": 3.25,
+      "score": 3.2,
       "title": "[Feature Request]: List llama-index-tools-aperiodic in LlamaHub Agent Tools",
       "url": "https://github.com/run-llama/llama_index/issues/24686"
     },
@@ -40,7 +40,7 @@
         "good first issue"
       ],
       "repo": "run-llama/llama_index",
-      "score": 3.8,
+      "score": 3.75,
       "title": "[Feature Request]: Official Kling AI (Global) tool integration (`llama-index-tools-kling`) & MCP example",
       "url": "https://github.com/run-llama/llama_index/issues/24694"
     },
@@ -55,7 +55,7 @@
         "triage"
       ],
       "repo": "run-llama/llama_index",
-      "score": 2.85,
+      "score": 2.8,
       "title": "[Feature Request]: Dataset-level retrieval evaluation (batch runner, aggregate report, failure labels) after removal of aevaluate_dataset",
       "url": "https://github.com/run-llama/llama_index/issues/24723"
     }
@@ -829,6 +829,22 @@
       "new_total": 0,
       "pool_size": 3,
       "time": "2026-12-09T03:34:49+00:00"
+    },
+    {
+      "command": "collect",
+      "new_per_repo": {
+        "gradio-app/gradio": 0,
+        "huggingface/datasets": 0,
+        "huggingface/peft": 0,
+        "huggingface/transformers": 0,
+        "keras-team/keras": 0,
+        "langchain-ai/langchain": 0,
+        "run-llama/llama_index": 0,
+        "scikit-learn/scikit-learn": 0
+      },
+      "new_total": 0,
+      "pool_size": 3,
+      "time": "2026-12-09T20:21:29+00:00"
     }
   ]
 }
