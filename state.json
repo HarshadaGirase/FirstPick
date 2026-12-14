@@ -40,7 +40,7 @@
         "good first issue"
       ],
       "repo": "run-llama/llama_index",
-      "score": 3.55,
+      "score": 3.5,
       "title": "[Feature Request]: Official Kling AI (Global) tool integration (`llama-index-tools-kling`) & MCP example",
       "url": "https://github.com/run-llama/llama_index/issues/24694"
     },
@@ -55,7 +55,7 @@
         "triage"
       ],
       "repo": "run-llama/llama_index",
-      "score": 2.6,
+      "score": 2.55,
       "title": "[Feature Request]: Dataset-level retrieval evaluation (batch runner, aggregate report, failure labels) after removal of aevaluate_dataset",
       "url": "https://github.com/run-llama/llama_index/issues/24723"
     }
@@ -925,6 +925,22 @@
       "new_total": 0,
       "pool_size": 3,
       "time": "2026-12-13T12:45:27+00:00"
+    },
+    {
+      "command": "collect",
+      "new_per_repo": {
+        "gradio-app/gradio": 0,
+        "huggingface/datasets": 0,
+        "huggingface/peft": 0,
+        "huggingface/transformers": 0,
+        "keras-team/keras": 0,
+        "langchain-ai/langchain": 0,
+        "run-llama/llama_index": 0,
+        "scikit-learn/scikit-learn": 0
+      },
+      "new_total": 0,
+      "pool_size": 3,
+      "time": "2026-12-14T07:33:24+00:00"
     }
   ]
 }
