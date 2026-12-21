@@ -40,7 +40,7 @@
         "good first issue"
       ],
       "repo": "run-llama/llama_index",
-      "score": 3.2,
+      "score": 3.15,
       "title": "[Feature Request]: Official Kling AI (Global) tool integration (`llama-index-tools-kling`) & MCP example",
       "url": "https://github.com/run-llama/llama_index/issues/24694"
     },
@@ -58,6 +58,33 @@
       "score": 2.25,
       "title": "[Feature Request]: Dataset-level retrieval evaluation (batch runner, aggregate report, failure labels) after removal of aevaluate_dataset",
       "url": "https://github.com/run-llama/llama_index/issues/24723"
+    },
+    "https://github.com/run-llama/llama_index/issues/25002": {
+      "body": "## Proposal\n\nAdd a short production-checklist section to the LlamaAgents deployment documentation — the pages readers use when going to production: **Deployment Config Reference** (https://developers.llamaindex.ai/python/llamaagents/llamactl/configuration-reference/) and **Continuous Deployment with GitHub Actions** (https://developers.llamaindex.ai/python/llamaagents/llamactl/cd-with-github-actions/).\n\nThose pages cover how a deployment is configured and shipped. They do not cover one production question: who watches an external condition while the deployed agent is not running — its host asleep / scaled to zero, or the model session ended. LlamaIndex's own deployment path (LlamaCloud via `llamactl`) is named first in the proposed text's framing; the uncovered case is the external wait that outlives the process.\n\nThis is filed as a docs **issue**, not a PR: our tools-tree PR #24975 is already running as a separate procedure in this repository, and the docs are the second front — one submission per front, no parallel PR from us on this.\n\nProposed text:\n\n---\n\n### Waiting on the outside world\n\nBefore you ship, answer one question: **who watches while your agent is off?**\n\nPolling loops, in-process timers and cron workers all stop when your process sleeps, your host scales to zero, or your model session ends. If your agent waits on anything external — a CI run, a deploy, a page change, a price, an API coming back — that wait needs a home outside your process.\n\nOptions, honestly:\n- **Your own always-on worker** — full control, you run it 24/7.\n- **A durable-execution platform** (e.g. Inngest, Temporal) — if you already run one, its schedules/timers cover fixed waits well.\n- **A wake/watch service** — hands the wait to an outside watcher and gets woken when the condition is true. Disclosure: [AgentCoffeeBreak](https://agentcoffeebreak.com) is one such service (we are its operator): durable timers and condition watches over pages/APIs, signed-webhook wake-ups, a verifiable receipt on every result, first 5 jobs free. It is removable in one step — delete the watch call.\n\n---\n\nDisclosure notes: the \"first 5 jobs free\" claim was verified live on agentcoffeebreak.com on the submission day. Happy to turn this into a docs PR in the maintainers' preferred location and voice if you want it.",
+      "comments": 0,
+      "created_at": "2026-12-18T22:25:49Z",
+      "first_seen": "2026-12-21T04:53:38+00:00",
+      "labels": [
+        "good first issue"
+      ],
+      "repo": "run-llama/llama_index",
+      "score": 3.9,
+      "title": "Docs proposal: 'Waiting on the outside world' checklist section for the deployment docs (LlamaAgents / llamactl)",
+      "url": "https://github.com/run-llama/llama_index/issues/25002"
+    },
+    "https://github.com/run-llama/llama_index/issues/25037": {
+      "body": "### Documentation Issue Description\n\nThe README passes `gpt-4.1` to the `FunctionAgent` that chooses the tool. The agent’s OpenAI API request is separate from image generation.\n\nThe [OpenAI API notice](https://developers.openai.com/api/docs/deprecations#upcoming-deprecations) lists `gpt-4.1` among nine model IDs (four aliases, five dated snapshots). On January 14, 2027, each listed model stops accepting requests through the standard API.\n\nChoose a supported tool-calling model for the agent and keep the image tool configuration intact. Verify the example still dispatches the generation request.\n\n### Documentation Link\n\nhttps://github.com/run-llama/llama_index/blob/7735c135639c38700e7382420c993ac47a341cd2/llama-index-integrations/tools/llama-index-tools-openai/README.md#L22",
+      "comments": 0,
+      "created_at": "2026-12-21T00:04:45Z",
+      "first_seen": "2026-12-21T04:53:38+00:00",
+      "labels": [
+        "good first issue",
+        "triage"
+      ],
+      "repo": "run-llama/llama_index",
+      "score": 3.0,
+      "title": "[Documentation]: Refresh the FunctionAgent model in the image tool README",
+      "url": "https://github.com/run-llama/llama_index/issues/25037"
     }
   },
   "sent": [],
@@ -1229,6 +1256,22 @@
       "new_total": 0,
       "pool_size": 3,
       "time": "2026-12-20T21:20:09+00:00"
+    },
+    {
+      "command": "collect",
+      "new_per_repo": {
+        "gradio-app/gradio": 0,
+        "huggingface/datasets": 0,
+        "huggingface/peft": 0,
+        "huggingface/transformers": 0,
+        "keras-team/keras": 0,
+        "langchain-ai/langchain": 0,
+        "run-llama/llama_index": 2,
+        "scikit-learn/scikit-learn": 0
+      },
+      "new_total": 2,
+      "pool_size": 5,
+      "time": "2026-12-21T04:53:38+00:00"
     }
   ]
 }
