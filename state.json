@@ -40,7 +40,7 @@
         "good first issue"
       ],
       "repo": "run-llama/llama_index",
-      "score": 2.95,
+      "score": 2.9,
       "title": "[Feature Request]: Official Kling AI (Global) tool integration (`llama-index-tools-kling`) & MCP example",
       "url": "https://github.com/run-llama/llama_index/issues/24694"
     },
@@ -82,7 +82,7 @@
         "triage"
       ],
       "repo": "run-llama/llama_index",
-      "score": 2.8,
+      "score": 2.75,
       "title": "[Documentation]: Refresh the FunctionAgent model in the image tool README",
       "url": "https://github.com/run-llama/llama_index/issues/25037"
     }
@@ -1480,6 +1480,22 @@
       "new_total": 0,
       "pool_size": 5,
       "time": "2026-12-25T22:38:43+00:00"
+    },
+    {
+      "command": "collect",
+      "new_per_repo": {
+        "gradio-app/gradio": 0,
+        "huggingface/datasets": 0,
+        "huggingface/peft": 0,
+        "huggingface/transformers": 0,
+        "keras-team/keras": 0,
+        "langchain-ai/langchain": 0,
+        "run-llama/llama_index": 0,
+        "scikit-learn/scikit-learn": 0
+      },
+      "new_total": 0,
+      "pool_size": 5,
+      "time": "2026-12-26T05:20:18+00:00"
     }
   ]
 }
