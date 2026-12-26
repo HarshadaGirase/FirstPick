@@ -1512,6 +1512,22 @@
       "new_total": 0,
       "pool_size": 5,
       "time": "2026-12-26T12:43:19+00:00"
+    },
+    {
+      "command": "collect",
+      "new_per_repo": {
+        "gradio-app/gradio": 0,
+        "huggingface/datasets": 0,
+        "huggingface/peft": 0,
+        "huggingface/transformers": 0,
+        "keras-team/keras": 0,
+        "langchain-ai/langchain": 0,
+        "run-llama/llama_index": 0,
+        "scikit-learn/scikit-learn": 0
+      },
+      "new_total": 0,
+      "pool_size": 5,
+      "time": "2026-12-26T21:35:11+00:00"
     }
   ]
 }
